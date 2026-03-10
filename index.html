@@ -3,24 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Приглашение на свадьбу</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <title>Приглашение: Андрей и Алёна</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Dancing+Script&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-color: #fcfcfc;
             --text-color: #333;
             --accent-color: #a89486;
+            --main-font: 'Cormorant Garamond', serif;
+            --hand-font: 'Denistina', 'Dancing Script', cursive;
+            --names-font: 'Hello_Januery_script', 'Great Vibes', cursive;
         }
 
         body {
             margin: 0; padding: 0;
-            font-family: 'Montserrat', sans-serif;
+            font-family: var(--main-font);
             background-color: var(--bg-color);
             color: var(--text-color);
             overflow-x: hidden;
         }
 
-        /* ЭФФЕКТ РАЗДВИГАЮЩИХСЯ ДВЕРЕЙ */
+        /* ЭКРАН С ДВЕРЯМИ */
         #door-container {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -48,32 +51,25 @@
             text-align: center;
             left: 50%;
             transform: translateX(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
         }
 
         .opened .door-left { transform: translateX(-100%); }
         .opened .door-right { transform: translateX(100%); }
         .opened { pointer-events: none; }
 
-        /* АНИМАЦИЯ ПОКАЧИВАНИЯ */
+        /* АНИМАЦИИ */
         @keyframes sway {
-            0%, 100% { transform: translateX(-8px) rotate(-1deg); }
-            50% { transform: translateX(8px) rotate(1deg); }
+            0%, 100% { transform: translateX(-5px) rotate(-1deg); }
+            50% { transform: translateX(5px) rotate(1deg); }
         }
 
-        .animated-img {
-            width: 220px;
-            margin: 20px 0;
-            animation: sway 4s ease-in-out infinite;
-        }
+        .swans { width: 220px; margin-bottom: 20px; animation: sway 4s ease-in-out infinite; }
 
-        /* КОНТЕНТ */
+        /* ОСНОВНОЙ КОНТЕНТ */
         .main-content {
             max-width: 500px;
             margin: 0 auto;
-            padding: 60px 25px;
+            padding: 80px 25px;
             text-align: center;
             opacity: 0;
             transition: opacity 2s ease;
@@ -81,19 +77,20 @@
 
         .show-content { opacity: 1; }
 
-        h1 { font-family: 'Playfair Display', serif; font-size: 2rem; letter-spacing: 5px; margin: 20px 0; }
-        h2 { font-family: 'Playfair Display', serif; font-weight: normal; font-style: italic; font-size: 1.8rem; }
-        h3 { font-family: 'Playfair Display', serif; text-transform: uppercase; letter-spacing: 2px; margin-top: 40px; }
-        
-        .section { margin-bottom: 80px; }
+        h1 { font-size: 2.2rem; letter-spacing: 8px; margin: 20px 0; font-weight: 300; text-transform: uppercase; }
+        .names { font-family: var(--names-font); font-size: 3.5rem; margin: 10px 0; color: var(--accent-color); }
+        .handwritten { font-family: var(--hand-font); font-size: 2rem; display: block; margin-bottom: -15px; }
+
+        .section { margin-bottom: 90px; }
         
         .calendar { 
-            border-top: 1px solid #dcdcdc; 
-            border-bottom: 1px solid #dcdcdc; 
+            border-top: 1px solid #eee; 
+            border-bottom: 1px solid #eee; 
             padding: 20px 0; 
             margin: 25px 0;
-            letter-spacing: 3px;
-            font-size: 0.9rem;
+            letter-spacing: 4px;
+            font-size: 1.1rem;
+            line-height: 2;
         }
 
         /* ФОРМА */
@@ -101,17 +98,18 @@
             background: #fdfaf7;
             padding: 40px 30px;
             text-align: left;
-            border-radius: 2px;
             border: 1px solid #eee;
         }
 
-        .rsvp-form label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+        .rsvp-form label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; font-family: 'Montserrat', sans-serif; display: block; margin-bottom: 5px; }
 
         .rsvp-form input, .rsvp-form select {
-            width: 100%; padding: 12px; margin: 10px 0 25px;
+            width: 100%; padding: 12px 0; margin-bottom: 30px;
             border: none; border-bottom: 1px solid #ccc;
             background: transparent;
-            font-family: inherit;
+            font-family: var(--main-font);
+            font-size: 1.2rem;
+            outline: none;
         }
 
         .btn-submit {
@@ -119,87 +117,101 @@
             background: var(--accent-color);
             color: #fff; border: none; cursor: pointer;
             text-transform: uppercase; letter-spacing: 2px;
+            font-family: 'Montserrat', sans-serif;
             transition: 0.3s;
         }
 
-        .btn-submit:hover { background: #8e7d70; }
-
-        .footer-img { width: 120px; margin-top: 30px; animation: sway 5s ease-in-out infinite; }
+        .footer-img { width: 100px; margin-top: 30px; animation: sway 5s ease-in-out infinite; }
     </style>
 </head>
 <body>
 
     <audio id="bgMusic" loop>
-        <source src="ССЫЛКА_НА_МУЗЫКУ.mp3" type="audio/mpeg">
+        <source src="the_great_gatsby_03 Young and Beautiful.mp3" type="audio/mpeg">
     </audio>
 
     <div id="door-container" onclick="openInvitation()">
         <div class="door door-left">
             <div class="door-content">
-                <p style="letter-spacing: 2px;">ВЫ ПОЛУЧИЛИ ПРИГЛАШЕНИЕ</p>
-                <img src="ССЫЛКА_НА_ЛЕБЕДЕЙ.png" class="animated-img" alt="Лебеди"> 
+                <p style="letter-spacing: 3px; font-size: 0.7rem; font-family: 'Montserrat', sans-serif;">ВЫ ПОЛУЧИЛИ ПРИГЛАШЕНИЕ</p>
+                <img src="https://i.ibb.co/MkTZV4md/image.png" class="swans" alt="Лебеди"> 
                 <h1>ЛЮБОВЬ. ЛЕТО.</h1>
-                <p style="font-style: italic; opacity: 0.6;">нажмите, чтобы открыть</p>
+                <p style="font-style: italic; opacity: 0.5;">нажмите, чтобы открыть</p>
+                <img src="https://i.ibb.co/XkVp3CmK/image.png" style="width: 30px; margin-top: 10px;" alt="play">
             </div>
         </div>
         <div class="door door-right">
             <div class="door-content">
-                <p style="letter-spacing: 2px;">ВЫ ПОЛУЧИЛИ ПРИГЛАШЕНИЕ</p>
-                <img src="ССЫЛКА_НА_ЛЕБЕДЕЙ.png" class="animated-img" alt="Лебеди">
+                <p style="letter-spacing: 3px; font-size: 0.7rem; font-family: 'Montserrat', sans-serif;">ВЫ ПОЛУЧИЛИ ПРИГЛАШЕНИЕ</p>
+                <img src="https://i.ibb.co/MkTZV4md/image.png" class="swans" alt="Лебеди">
                 <h1>ЛЮБОВЬ. ЛЕТО.</h1>
-                <p style="font-style: italic; opacity: 0.6;">нажмите, чтобы открыть</p>
+                <p style="font-style: italic; opacity: 0.5;">нажмите, чтобы открыть</p>
+                <img src="https://i.ibb.co/XkVp3CmK/image.png" style="width: 30px; margin-top: 10px;" alt="play">
             </div>
         </div>
     </div>
 
     <div class="main-content" id="content">
         <section class="section">
-            <img src="ССЫЛКА_НА_ЖЕНИХА_И_НЕВЕСТУ.png" style="width: 150px; margin-bottom: 20px;" alt="Жених и Невеста">
-            [span_0](start_span)<p>ЖЕНИХ & НЕВЕСТА</p> <p>Мы рады пригласить вас разделить с нами один из самых важных дней в нашей жизни — день нашей свадьбы.[span_0](end_span)</p>
+            <img src="https://i.ibb.co/0pKQmVsX/image.png" style="width: 150px; margin-bottom: 10px;" alt="Пара">
+            <div class="names">Андрей & Алёна</div>
+            <p>Мы рады пригласить вас разделить с нами один из самых важных дней в нашей жизни — день нашей свадьбы.</p>
         </section>
 
         <section class="section">
-            <h2>20 июля 2026</h2> <div class="calendar">
+            <span class="handwritten">июль</span>
+            <h2>20 июля 2026</h2>
+            <div class="calendar">
                 ПН ВТ СР ЧТ ПТ СБ ВС<br>
-                20 21 22 23 24 25 26 </div>
-            [span_1](start_span)<p><strong>15:30</strong></p> <p>Дворец бракосочетания №1</p> <p><small>Москва, Малый Харитоньевский пер., 10</small></p> <p>Москва — наш любимый город, и мы будем счастливы собрать здесь всех близких людей.[span_1](end_span)</p>
+                20 21 22 23 24 25 26
+            </div>
+            <p><strong>15:30</strong></p>
+            <p>Дворец бракосочетания №1</p>
+            <p><small>Москва, Малый Харитоньевский пер., 10</small></p>
+            <p style="font-size: 0.95rem; margin-top: 20px;">Москва — наш любимый город, и мы будем счастливы собрать здесь всех близких людей.</p>
         </section>
 
         <section class="section">
-            [span_2](start_span)<h3>Дресс-код</h3> <p>Избегайте ярких цветов и броских принтов, а также оставьте белый цвет невесте.[span_2](end_span)</p>
-            [span_3](start_span)<p>Отдайте предпочтение легким и светлым образам.[span_3](end_span)</p>
+            <h3>Дресс-код</h3>
+            <p>Избегайте ярких цветов и броских принтов, а также оставьте белый цвет невесте. Отдайте предпочтение легким и светлым образам.</p>
         </section>
 
         <section class="section">
-            <h3>Подарок</h3> <p>Ваше присутствие уже самый ценный подарок. [span_4](start_span)Но если вы захотите поздравить нас, мы будем благодарны за подарок в конверте.[span_4](end_span)</p>
+            <h3>Подарок</h3>
+            <p>Будем благодарны за подарок в конверте.</p>
         </section>
 
         <section class="section rsvp-form">
-            <h3>Подтверждение присутствия</h3> <form action="https://formspree.io/f/xpqypdkd" method="POST">
-                <label>Ваше имя</label> <input type="text" name="name" required placeholder="Имя и Фамилия">
+            <h3>Подтверждение</h3>
+            <form action="https://formspree.io/f/xpqypdkd" method="POST">
+                <label>Ваше имя</label>
+                <input type="text" name="name" required placeholder="Имя Фамилия">
                 
-                <label>Ваше присутствие на торжестве?</label> <select name="status">
-                    <option value="Приду">Да, с удовольствием приду</option> <option value="Не приду">К сожалению, не смогу присутствовать</option> </select>
-                <button type="submit" class="btn-submit">Подтвердить</button>
+                <label>Придете ли вы?</label>
+                <select name="status">
+                    <option value="Да">Да, с удовольствием приду</option>
+                    <option value="Нет">К сожалению, не смогу</option>
+                </select>
+                <button type="submit" class="btn-submit">Отправить</button>
             </form>
         </section>
 
         <section class="section">
-            <p>ДО ВСТЕРЧИ В ИЮЛЕ</p> <p>с любовью, Ar & Fere</p> <img src="ССЫЛКА_НА_ПИСЬМО.png" class="footer-img" alt="До встречи">
+            <p style="letter-spacing: 5px;">ДО ВСТЕРЧИ В ИЮЛЕ</p>
+            <p><i>с любовью, Ar & Fere</i></p>
+            <img src="https://i.ibb.co/PZjNRCpv/image.png" class="footer-img" alt="Сердце">
         </section>
     </div>
 
     <script>
         function openInvitation() {
             const music = document.getElementById('bgMusic');
-            music.play().catch(e => console.log("Музыка заблокирована браузером"));
-
+            music.play();
             document.getElementById('door-container').classList.add('opened');
-            
             setTimeout(() => {
                 document.getElementById('content').classList.add('show-content');
                 document.body.style.overflowY = 'auto';
-            }, 600);
+            }, 800);
         }
     </script>
 </body>
